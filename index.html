@@ -290,6 +290,10 @@ body:not(.t-select) .shape .hit{pointer-events:none}
 .terms-sum dt{font-weight:700;color:var(--ink);white-space:nowrap}
 .terms-sum dd{margin:0}
 .terms-sum .ts-link{margin-top:6px;text-align:right}
+.add-block{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;margin:0 0 20px;padding:18px 16px;border:2px dashed #cfc5ff;border-radius:18px;background:#faf9ff;color:var(--accent-ink)}
+.add-block b{font-size:16px}
+.add-block span{font-size:12px;color:var(--sub)}
+.add-block:hover{border-color:var(--accent);background:var(--accent-soft)}
 /* 外部への依頼：作者のX */
 .thanks{position:fixed;right:16px;bottom:16px;z-index:60;width:300px;max-width:calc(100vw - 32px);background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.14);padding:14px 36px 14px 14px;display:flex;gap:12px;align-items:flex-start}
 .th-x{width:38px;height:38px;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;flex:none}
@@ -326,7 +330,7 @@ body:not(.t-select) .shape .hit{pointer-events:none}
   .btn.icon{padding:8px 7px}
   .nav{position:sticky!important;top:var(--tbh,52px);z-index:40;background:var(--bg);margin:0 -16px;padding:6px 16px;scrollbar-width:none}
   .nav::-webkit-scrollbar{display:none}
-  .nav-add{display:none}
+  .nav-add{flex:none;margin:0;padding:6px 12px;border-color:var(--accent);color:var(--accent-ink);background:var(--accent-soft);font-weight:600;white-space:nowrap}
   .toolbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-14px;margin-right:-14px;padding:0 14px}
   .toolbar::-webkit-scrollbar{display:none}
   .tgroup{flex:none}
@@ -645,6 +649,8 @@ function renderAll(){
   main.append(h('div',{id:'print-cover',class:'print-only'}));
   main.append(renderHelp());
   state.palettes.forEach((p,i) => main.append(renderPalette(p,i)));
+  main.append(h('button',{class:'add-block no-print',type:'button',onclick:addPalette},
+    h('b',{},'＋ パレットを追加'), h('span',{},'アクセサリー・表情差分・小物・背景など、書きたい項目を自由に増やせます')));
   updateTitle(); updateStatus(); syncToolbars();
   requestAnimationFrame(layoutAll);
 }
@@ -1739,6 +1745,7 @@ $('#moreBtn').addEventListener('click', e => {
   const item = (label, fn) => h('button',{type:'button',onclick:()=>{ closeMenus(); fn(); }}, label);
   const m = h('div',{class:'menu',style:{position:'fixed',top:(r.bottom+6)+'px',right:Math.max(8, innerWidth - r.right)+'px'}},
     item('依頼先を変える（今：' + (isExt() ? 'Crom Works以外' : CREATOR_NAME) + '）', openTargetModal),
+    item('＋ パレットを追加', addPalette),
     isExt() ? null : item('PDF保存（控え）', openPdfModal),
     item('保存ファイルに書き出す', exportJson),
     item('保存ファイルを読み込む', () => $('#importBtn').click()),
