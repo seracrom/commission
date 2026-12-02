@@ -109,6 +109,10 @@ kbd{font-family:inherit;font-size:11px;background:#f3f1ed;border:1px solid var(-
 .tbtn span{font-size:10px;line-height:1;white-space:nowrap}
 .tbtn:hover{background:#fff}
 .tbtn.on{background:var(--accent);color:#fff;box-shadow:0 2px 6px rgba(115,87,246,.35)}
+.tbtn-img{flex-direction:row;gap:7px;height:44px;padding:0 16px;background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(115,87,246,.3)}
+.tbtn-img svg{width:24px;height:24px}
+.tbtn-img span{font-size:14px;font-weight:700}
+.tbtn-img:hover{background:var(--accent);filter:brightness(1.08)}
 .cdot{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.14);margin:0 2px;padding:0}
 .cdot.on{box-shadow:0 0 0 2px var(--ink)}
 .cpick{position:relative;width:24px;height:24px;border-radius:50%;margin:0 2px;background:conic-gradient(red,#ff0,lime,cyan,blue,#f0f,red);box-shadow:0 0 0 1px rgba(0,0,0,.14);overflow:hidden;cursor:pointer}
@@ -663,7 +667,7 @@ function renderHelp(){
   const box = h('div',{class:'help no-print'},
     h('h3',{text:'使い方'}),
     h('ol',{},
-      h('li',{text: IS_TOUCH ? '各パレットに参考画像・文字・リンク・色見本を置く（画像はツールの「画像」から写真を選ぶ）' : '各パレットに参考画像・文字・リンク・色見本を置く（画像はドラッグ＆ドロップ / Ctrl+V で貼り付け）'}),
+      h('li',{text: IS_TOUCH ? '各パレットに参考画像・文字・リンク・色見本を置く（画像は左上の「＋ 画像を追加」から写真を選ぶ）' : '各パレットに参考画像・文字・リンク・色見本を置く（画像はドラッグ＆ドロップ / Ctrl+V で貼り付け）'}),
       h('li',{text:'〇・□・矢印・ペンで「ここをこうしてほしい」を指示する'}),
       h('li',{text:'下のメモ欄に文章で補足（項目ボタンを押すと見出しが入ります）'}),
       h('li',{text:'書けたら「記入完了」、こだわりがなければ「おまかせ」にチェック'}),
@@ -843,8 +847,8 @@ function renderBoardBody(p, d, def){
   const toolsG = h('div',{class:'tgroup'}, TOOLS.map(([t,label,key]) =>
     h('button',{class:'tbtn','data-tool':t,title:`${label}（${key}）`,onclick:()=>{ setActive(p.id); setTool(t); }}, h('i',{html:ICON[t],style:{display:'contents'}}), h('span',{},label))));
   const imgG = h('div',{class:'tgroup'},
-    h('button',{class:'tbtn',title:'画像を追加（ドラッグ＆ドロップ・Ctrl+Vでも可）',onclick:()=>pickImages(p.id)}, h('i',{html:ICON.image,style:{display:'contents'}}), h('span',{},'画像')));
-  if (IS_TOUCH) tb.append(imgG, toolsG); else tb.append(toolsG, imgG);
+    h('button',{class:'tbtn tbtn-img',title:'画像を追加（ドラッグ＆ドロップ・Ctrl+Vでも可）',onclick:()=>pickImages(p.id)}, h('i',{html:ICON.image,style:{display:'contents'}}), h('span',{},'＋ 画像を追加')));
+  tb.append(imgG, toolsG);
   const cg = h('div',{class:'tgroup'});
   for (const c of COLORS) cg.append(h('button',{class:'cdot','data-color':c,title:'色',style:{background:c},onclick:()=>pickColor(c)}));
   const cin = h('input',{type:'color',value:'#ff7a00',title:'好きな色'});
@@ -913,7 +917,7 @@ function renderBoard(p){
   const d = dom[p.id]; if (!d?.board) return;
   d.board.innerHTML = '';
   d.board.style.height = p.boardH + 'px';
-  if (!p.items.length) d.board.append(h('div',{class:'board-empty no-print',html: IS_TOUCH ? 'ツールの「画像」から写真を追加<span>〇・矢印・文字・リンク・色見本も置けます</span>' : '画像をドラッグ＆ドロップ / <b>Ctrl+V</b> で貼り付け<span>上のツールで 〇・矢印・文字・リンク・色見本も置けます</span>'}));
+  if (!p.items.length) d.board.append(h('div',{class:'board-empty no-print',html: IS_TOUCH ? '左上の「＋ 画像を追加」から写真を追加<span>〇・矢印・文字・リンク・色見本も置けます</span>' : '画像をドラッグ＆ドロップ / <b>Ctrl+V</b> で貼り付け<span>上のツールで 〇・矢印・文字・リンク・色見本も置けます</span>'}));
   for (const it of p.items){ const e = makeItemEl(p,it); if (e) d.board.append(e); }
   d.wrap.classList.toggle('empty', !p.items.length);
   renderSelection(p);
